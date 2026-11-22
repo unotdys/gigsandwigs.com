@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gigs and Wigs – the podcast (draft)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Corinthia:wght@700&family=Jost:wght@400;500&family=Oswald:wght@500;600&display=swap">
+<style>
+:root{--bg:#0B0A0A;--card:#141110;--line:#2A2522;--gold:#C9A24B;--gold2:#E2C47A;--champ:#F1DC9E;--ivory:#F7F1E3;--muted:#DDD4C2;--muted2:#CFC6B4;--red:#B3121F;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ivory);font:16px/1.55 'Jost',system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:var(--gold2)}a:hover{color:var(--champ)}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.serif{font-family:'Bodoni Moda',Georgia,serif;font-weight:600}
+.label{font-family:'Oswald','Arial Narrow',sans-serif;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+.draft{background:var(--red);color:var(--ivory);text-align:center;font-size:13px;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-top:16px;padding-bottom:16px}
+.brand{display:flex;align-items:baseline;gap:6px;text-decoration:none;color:var(--ivory)}
+.brand b{font:600 21px 'Bodoni Moda',Georgia,serif;letter-spacing:.08em}
+.amp{font-family:'Corinthia','Brush Script MT',cursive;font-weight:700;color:var(--gold);line-height:.6}
+nav.main{display:flex;flex-wrap:wrap;gap:22px;align-items:center;font:500 13px 'Oswald',sans-serif;letter-spacing:.22em}
+nav.main a{color:var(--ivory);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:13px 22px;font:600 13px 'Oswald',sans-serif;letter-spacing:.2em;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn-gold{background:var(--gold);color:var(--bg)}.btn-gold:hover{color:var(--bg);background:var(--champ)}
+.btn-red{background:var(--red);color:var(--ivory)}.btn-red:hover{color:var(--ivory)}
+.btn-line{border-color:var(--gold);color:var(--ivory);background:transparent}
+.hero-img{margin-top:24px;width:100%;height:clamp(240px,40vw,480px);object-fit:cover;object-position:50% 42%;border-radius:14px}
+.hero{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;padding-bottom:36px}
+.cover{flex:0 0 260px;max-width:100%;aspect-ratio:1/1;margin:-120px 0 0 28px;background:var(--bg);border:1px solid #9C7424;border-radius:10px;box-shadow:0 0 0 10px #141110;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cover .w{font:600 58px/1 'Bodoni Moda',Georgia,serif;letter-spacing:.08em}
+.cover .amp{font-size:88px;line-height:.62}
+.cover svg.s1{position:absolute;top:30px;right:34px}.cover svg.s2{position:absolute;top:70px;right:22px}
+.hero-text{flex:1 1 440px;min-width:0;padding-top:30px;display:flex;flex-direction:column;gap:16px}
+.hero-text h1{margin:0;font-size:clamp(40px,6vw,62px);line-height:1.05}
+.hero-text p{margin:0;max-width:620px;font-size:19px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:14px 18px;min-height:48px;color:var(--muted2);font:500 13px 'Oswald',sans-serif;letter-spacing:.24em;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--champ);border-bottom-color:var(--gold)}
+.layout{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start;padding-top:32px;padding-bottom:64px}
+main{flex:999 1 560px;min-width:0}
+aside{flex:1 1 290px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.panel{display:none;flex-direction:column;gap:26px}.panel.on{display:flex}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.who{display:flex;align-items:center;gap:12px}
+.av{width:44px;height:44px;border-radius:50%;border:1px solid #9C7424;display:flex;align-items:center;justify-content:center;font-size:36px}
+.who small{display:block;color:var(--muted2);font-size:14px}
+.ep video{width:100%;aspect-ratio:16/9;border-radius:10px;background:#000}
+.ep .meta{color:var(--gold2);font-size:13px}
+.ep h3{margin:0;font-size:24px;line-height:1.25}
+.ep p{margin:0;color:var(--muted)}
+.ep .hook{color:var(--ivory);font-size:18px}
+.ep-row{display:flex;flex-wrap:wrap;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.ep-row img{flex:0 0 300px;max-width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;cursor:pointer}
+.ep-row div{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.ep-row h3{margin:0;font-size:24px;line-height:1.2}
+.side h2{margin:0;font-size:13px;color:var(--gold2)}
+.side a.l{display:flex;justify-content:space-between;color:var(--ivory);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+.side a.l:last-child{border-bottom:0}
+.glam{border-color:#9C7424}
+.hosts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.hosts img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px}
+.hosts h3{margin:0;font-size:24px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.grid2 img,.grid2 video{border-radius:8px;width:100%}
+.note{color:var(--muted2);font-size:14px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding-top:26px;padding-bottom:26px;font-size:14px;color:var(--muted2)}
+footer a{color:var(--muted2);text-decoration:none;margin-right:18px}
+@media (max-width:640px){.cover{flex-basis:200px;margin:-80px auto 0}.cover .w{font-size:44px}.cover .amp{font-size:66px}.hero-text{padding-top:8px;text-align:center;align-items:center}.ep-row img{flex-basis:100%}}
+</style>
+</head>
+<body><div style="background:#d4af5a;color:#111;text-align:center;padding:10px;font:600 16px sans-serif">New: <a style="color:#111" href="/reviewshorts/">short clips for review →</a></div>
+<div class="draft">Draft for review — not public yet. Some episodes will be re-edited when Brandon’s camera footage is added.</div>
+<header><div class="wrap">
+<a class="brand" href="#"><b>GIGS</b><span class="amp" style="font-size:32px">&amp;</span><b>WIGS</b></a>
+<nav class="main" aria-label="Main"><a href="#episodes" data-tab="episodes">EPISODES</a><a href="#glam">THE GLAM MOB</a><a href="#about" data-tab="about">ABOUT</a><a class="btn btn-gold" href="#episodes" data-tab="episodes">LISTEN</a></nav>
+</div></header>
+
+<div class="wrap"><img class="hero-img" src="hero.jpg" alt="Vicki Casciola and Brandon Liberati laughing at their podcast mics in Starship Salon"></div>
+<section class="wrap hero">
+<div class="cover" aria-hidden="true">
+<svg class="s1" width="32" height="32" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#F1DC9E"/></svg>
+<svg class="s2" width="15" height="15" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#C9A24B"/></svg>
+<span class="w">GIGS</span><span class="amp">&amp;</span><span class="w">WIGS</span>
+<svg width="170" height="24" viewBox="0 0 190 26" style="margin-top:12px"><path d="M4 18C50 6 110 4 168 10C182 12 186 20 178 22C170 24 166 16 174 14" fill="none" stroke="#C9A24B" stroke-width="2.4" stroke-linecap="round"/></svg>
+<span class="label" style="font-size:11px;letter-spacing:.42em;color:#E2C47A;margin-top:8px">THE PODCAST</span>
+</div>
+<div class="hero-text">
+<p class="label" style="font-size:13px;color:var(--gold2);letter-spacing:.32em">With Brandon Liberati &amp; Vicki Casciola</p>
+<h1 class="serif">Stories behind the style.</h1>
+<p>Two celebrity hairstylists, one podcast, and every story they usually only tell behind the chair: hair, beauty, fashion, celebrity, travel and the real work behind the finished look.</p>
+<div class="row"><a class="btn btn-red" href="#episodes" data-play="ep10"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="#F7F1E3"/></svg>PLAY LATEST EPISODE</a><a class="btn btn-line" href="#">FOLLOW</a><span class="note">@gigsandwigspodcast [handle to confirm]</span></div>
+</div>
+</section>
+
+<div class="wrap"><div class="tabs" role="tablist" aria-label="Podcast sections">
+<button role="tab" aria-selected="true" data-tab="activity">ACTIVITY</button>
+<button role="tab" aria-selected="false" data-tab="episodes">EPISODES</button>
+<button role="tab" aria-selected="false" data-tab="about">ABOUT</button>
+<button role="tab" aria-selected="false" data-tab="brand">BRAND DRAFTS</button>
+</div></div>
+
+<div class="wrap layout">
+<main>
+<section class="panel on" id="activity" role="tabpanel">
+<article class="card ep" id="ep10">
+<div class="who"><div class="av amp" aria-hidden="true">&amp;</div><div>Gigs and Wigs <small>[Release date]</small></div></div>
+<p class="hook">Two Broadway dancers, one Amazing Race win, and a cab driver with a long memory.</p>
+<div style="position:relative;aspect-ratio:16/9;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/etn5YzkX8bc?rel=0" title="Episode 10" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<span class="label meta">S01:E10 · 27:22</span>
+<h3 class="serif">Team Broadway: Catherine Wreford and Craig Ramsay on Winning The Amazing Race Canada</h3>
+<p>Brandon and Vicki are in Palm Springs with Catherine Wreford and Craig Ramsay (yes, Brandon&#x27;s husband), who met at the Royal Winnipeg Ballet, went on to Broadway together, and won The Amazing Race Canada as Team Broadway. They talk about why they signed up, Vicki&#x27;s eight hours of fake sushi on her own season, racing through the COVID season behind…</p>
+</article>
+<article class="card ep" id="ep09">
+<div class="who"><div class="av amp" aria-hidden="true">&amp;</div><div>Gigs and Wigs <small>[Release date]</small></div></div>
+<p class="hook">Hairdressers made the list of jobs AI can&#x27;t easily replace. So what will it change?</p>
+<div style="position:relative;aspect-ratio:16/9;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/PsOf_4PBnFs?rel=0" title="Episode 9" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<span class="label meta">S01:E09 · 26:36 · <a href="https://youtu.be/PsOf_4PBnFs" target="_blank" rel="noopener" style="color:inherit">on YouTube (unlisted)</a></span>
+<h3 class="serif">Nobody Wants a Robot Cutting Their Hair: Ryo Koyama on AI</h3>
+<p>Brandon and Vicki sit down with their dear friend (and client) Ryo Koyama, a longtime tech and startup guy, for an honest conversation about AI. Vicki admits it intimidates her, Brandon shares the list of careers that are safest from AI (the human touch still wins), and Ryo explains why he thinks people are splitting in two: those who disappear…</p>
+</article>
+<article class="card ep" id="ep08">
+<div class="who"><div class="av amp" aria-hidden="true">&amp;</div><div>Gigs and Wigs <small>[Release date]</small></div></div>
+<p class="hook">Your hairstylist already knows your whole life. Kari Ruth turned that into money therapy.</p>
+<div style="position:relative;aspect-ratio:16/9;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/dwMvPkUIqMY?rel=0" title="Episode 8" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<span class="label meta">S01:E08 · 22:06 · <a href="https://youtu.be/dwMvPkUIqMY" target="_blank" rel="noopener" style="color:inherit">on YouTube (unlisted)</a></span>
+<h3 class="serif">Once You See It, You Can&#x27;t Unsee It: Kari Ruth on Money Therapy</h3>
+<p>Brandon and Vicki met Kari on the road, teaching hair education classes when she represented the brand behind them. She went from behind the chair to sales to financial planning, and she says the jump is smaller than it sounds: getting to know a client is the same whether you&#x27;re planning their color or their budget.</p>
+</article>
+<article class="card ep" id="ep07">
+<div class="who"><div class="av amp" aria-hidden="true">&amp;</div><div>Gigs and Wigs <small>[Release date]</small></div></div>
+<p class="hook">Creatures, monsters, anything that covers her face: that&#x27;s what roles for little people usually look like. Selene Luna wrote herself a better one.</p>
+<div style="position:relative;aspect-ratio:16/9;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/Pl_0kSOtGYw?rel=0" title="Episode 7" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<span class="label meta">S01:E07 · 27:46 · <a href="https://youtu.be/Pl_0kSOtGYw" target="_blank" rel="noopener" style="color:inherit">on YouTube (unlisted)</a></span>
+<h3 class="serif">Good Luck Replacing Me: Selene Luna on Veronica</h3>
+<p>Brandon and Vicki talk with actor and comedian Selene Luna, co-writer and star of the short film Veronica (Brandon made Veronica&#x27;s hairpiece). They cover trading Los Angeles rock and roll for Palm Springs smooth jazz, why bombing on stage is liberating, Margaret Cho as mentor and sister, and what Colin Quinn really thinks of hairstylists.</p>
+</article>
+<article class="card ep" id="ep06">
+<div class="who"><div class="av amp" aria-hidden="true">&amp;</div><div>Gigs and Wigs <small>[Release date]</small></div></div>
+<p class="hook">Love Shack plays at every wedding on earth. Today, the voice behind it calls in.</p>
+<div style="position:relative;aspect-ratio:16/9;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/fV2v5Wl-Te8?rel=0" title="Episode 6" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<span class="label meta">S01:E06 · 16:34 · <a href="https://youtu.be/fV2v5Wl-Te8" target="_blank" rel="noopener" style="color:inherit">on YouTube (unlisted)</a></span>
+<h3 class="serif">Everybody Needs a Fred in Their Life: Fred Schneider of The B-52&#x27;s</h3>
+<p>Brandon is just back from The B‑52&#x27;s European summer tour (Berlin was his favorite), and Vicki has done hair couture pieces for the band too. They cover why Love Shack is a wedding staple, where the band&#x27;s name really comes from (it&#x27;s a beehive, not a bomber), the acting‑class improv game named after Fred, and one piece of advice: never run up to Fred for a…</p>
+</article>
+<article class="card ep" id="ep05">
+<div class="who"><div class="av amp" aria-hidden="true">&amp;</div><div>Gigs and Wigs <small>[Release date]</small></div></div>
+<p class="hook">Social media: the thing that keeps us all up at night. Plus a FaceTime call to American Horror Story&#x27;s Naomi Grossman, live from set.</p>
+<div style="position:relative;aspect-ratio:16/9;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/FIL9-ERvJsQ?rel=0" title="Episode 5" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<span class="label meta">S01:E05 · 27:55 · <a href="https://youtu.be/FIL9-ERvJsQ" target="_blank" rel="noopener" style="color:inherit">on YouTube (unlisted)</a></span>
+<h3 class="serif">Influencers Out, Experts In: Social Media, with a Call from Naomi Grossman</h3>
+<p>Vicki takes forever to post (it has to be perfect). Brandon posts the way he plays Vegas: max bet, hit, walk away. Together they get into the curse (comparing yourself, being your own PR, marketing and sales team) and the blessing (no more carrying a portfolio book), why brands are moving from influencers to experts, why raw behind‑the‑scenes beats a…</p>
+</article>
+<article class="card ep" id="ep04">
+<div class="who"><div class="av amp" aria-hidden="true">&amp;</div><div>Gigs and Wigs <small>[Release date]</small></div></div>
+<p class="hook">Two hairstylists, one very loaded word (entrepreneur), and a Hall of Fame quarterback who walks in for a haircut.</p>
+<div style="position:relative;aspect-ratio:16/9;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/Y_swcfENDLI?rel=0" title="Episode 4" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<span class="label meta">S01:E04 · 15:40 · <a href="https://youtu.be/Y_swcfENDLI" target="_blank" rel="noopener" style="color:inherit">on YouTube (unlisted)</a></span>
+<h3 class="serif">Just Run: Entrepreneurs, Pivots and a Surprise Visit from Steve Young</h3>
+<p>Brandon and Vicki are back from Vegas (Benson Boone, a stadium of screaming fans, and a Morrissey run that was cancelled in true Morrissey fashion) and get into the least glamorous part of the job: being an entrepreneur. Starship, Cactus Artists, Glam Mob: they opened them all without a single duck in a row, and learned that it isn&#x27;t about being the…</p>
+</article>
+<article class="card ep" id="ep03">
+<div class="who"><div class="av amp" aria-hidden="true">&amp;</div><div>Gigs and Wigs <small>[Release date]</small></div></div>
+<p class="hook">A Go-Go, a memoir called TMI, and an album of protest songs. Jane Wiedlin pulls up a chair at the salon.</p>
+<div style="position:relative;aspect-ratio:16/9;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/6BvGbKn8nj0?rel=0" title="Episode 3" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<span class="label meta">S01:E03 · 24:53 · Guest · Explicit · <a href="https://youtu.be/6BvGbKn8nj0" target="_blank" rel="noopener" style="color:inherit">on YouTube (unlisted)</a></span>
+<h3 class="serif">TMI, Protest Songs and Punk-Rock Bangs with Jane Wiedlin of The Go-Go’s</h3>
+<p>Brandon has been “a Jane” since forever. Jane Wiedlin of The Go-Go’s talks about her memoir TMI, her new record I Protest, gigs with Gina Schock, and why she does not want a round haircut. Plus: the day a Betty White prank show caught Brandon on Runyon Canyon.</p>
+</article>
+<article class="card ep" id="ep02">
+<div class="who"><div class="av amp" aria-hidden="true">&amp;</div><div>Gigs and Wigs <small>[Release date]</small></div></div>
+<p class="hook">Extensions at age ten in Las Vegas, hair school in the Tenderloin, and a first week in LA that changed everything.</p>
+<div style="position:relative;aspect-ratio:16/9;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/2_YGhcD_IgQ?rel=0" title="Episode 2" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<span class="label meta">S01:E02 · 8:09 · Origin stories · <a href="https://youtu.be/2_YGhcD_IgQ" target="_blank" rel="noopener" style="color:inherit">on YouTube (unlisted)</a></span>
+<h3 class="serif">The Transformer &amp; the Bravo-verse: How Brandon and Vicki Got Into Hair</h3>
+<p>Brandon turns the mic on his “hair wife”: braiding at five, “the Transformer” by 15. Then Vicki asks how he got from doing his sisters’ hair in Utah to the Bravo-verse, from RuPaul’s Drag U to Shahs of Sunset.</p>
+</article>
+<article class="card ep" id="ep01">
+<div class="who"><div class="av amp" aria-hidden="true">&amp;</div><div>Gigs and Wigs <small>[Release date]</small></div></div>
+<p class="hook">It’s our inaugural episode! Two celebrity hairstylists, one podcast, and every story we usually only tell behind the chair.</p>
+<div style="position:relative;aspect-ratio:16/9;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/KzYVvSp19h8?rel=0" title="Episode 1" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<span class="label meta">S01:E01 · 23:38 · Premiere · <a href="https://youtu.be/KzYVvSp19h8" target="_blank" rel="noopener" style="color:inherit">on YouTube (unlisted)</a></span>
+<h3 class="serif">Welcome to Gigs and Wigs: Swim Week, UFOs and the Art of Overpacking</h3>
+<p>Miami Swim Week (four shows in 48 hours), Pee-wee’s Playhouse at 40, a desert night of UFO-spotting, and the Sudoku method of packing for a European tour with Devo and The B-52’s.</p>
+</article>
+</section>
+
+<section class="panel" id="episodes" role="tabpanel">
+<h2 class="serif" style="margin:0;font-size:34px">Season 1</h2>
+<div>
+<div class="ep-row"><img src="thumb-10.jpg" alt="Episode 10 thumbnail" data-play="ep10"><div><span class="label meta" style="color:var(--gold2);font-size:13px">S01:E10 · 27:22</span><h3 class="serif">Team Broadway: Catherine Wreford and Craig Ramsay on Winning The Amazing Race Canada</h3><p style="margin:0;color:var(--muted)">Two Broadway dancers, one Amazing Race win, and a cab driver with a long memory.</p><a class="btn btn-gold" href="#activity" data-play="ep10" style="align-self:flex-start">PLAY</a></div></div>
+<div class="ep-row"><img src="thumb-09.jpg" alt="Episode 09 thumbnail" data-play="ep09"><div><span class="label meta" style="color:var(--gold2);font-size:13px">S01:E09 · 26:36</span><h3 class="serif">Nobody Wants a Robot Cutting Their Hair: Ryo Koyama on AI</h3><p style="margin:0;color:var(--muted)">Hairdressers made the list of jobs AI can&#x27;t easily replace. So what will it change?</p><a class="btn btn-gold" href="#activity" data-play="ep09" style="align-self:flex-start">PLAY</a></div></div>
+<div class="ep-row"><img src="thumb-08.jpg" alt="Episode 08 thumbnail" data-play="ep08"><div><span class="label meta" style="color:var(--gold2);font-size:13px">S01:E08 · 22:06</span><h3 class="serif">Once You See It, You Can&#x27;t Unsee It: Kari Ruth on Money Therapy</h3><p style="margin:0;color:var(--muted)">Your hairstylist already knows your whole life. Kari Ruth turned that into money therapy.</p><a class="btn btn-gold" href="#activity" data-play="ep08" style="align-self:flex-start">PLAY</a></div></div>
+<div class="ep-row"><img src="thumb-07.jpg" alt="Episode 07 thumbnail" data-play="ep07"><div><span class="label meta" style="color:var(--gold2);font-size:13px">S01:E07 · 27:46</span><h3 class="serif">Good Luck Replacing Me: Selene Luna on Veronica</h3><p style="margin:0;color:var(--muted)">Creatures, monsters, anything that covers her face: that&#x27;s what roles for little people usually look like. Selene Luna wrote herself a better one.</p><a class="btn btn-gold" href="#activity" data-play="ep07" style="align-self:flex-start">PLAY</a></div></div>
+<div class="ep-row"><img src="thumb-06.jpg" alt="Episode 06 thumbnail" data-play="ep06"><div><span class="label meta" style="color:var(--gold2);font-size:13px">S01:E06 · 16:34</span><h3 class="serif">Everybody Needs a Fred in Their Life: Fred Schneider of The B-52&#x27;s</h3><p style="margin:0;color:var(--muted)">Love Shack plays at every wedding on earth. Today, the voice behind it calls in.</p><a class="btn btn-gold" href="https://youtu.be/fV2v5Wl-Te8" target="_blank" rel="noopener" style="align-self:flex-start">PLAY</a></div></div>
+<div class="ep-row"><img src="thumb-05.jpg" alt="Episode 05 thumbnail" data-play="ep05"><div><span class="label meta" style="color:var(--gold2);font-size:13px">S01:E05 · 27:55</span><h3 class="serif">Influencers Out, Experts In: Social Media, with a Call from Naomi Grossman</h3><p style="margin:0;color:var(--muted)">Social media: the thing that keeps us all up at night. Plus a FaceTime call to American Horror Story&#x27;s Naomi Grossman, live from set.</p><a class="btn btn-gold" href="https://youtu.be/FIL9-ERvJsQ" target="_blank" rel="noopener" style="align-self:flex-start">PLAY</a></div></div>
+<div class="ep-row"><img src="thumb-04.jpg" alt="Episode 04 thumbnail" data-play="ep04"><div><span class="label meta" style="color:var(--gold2);font-size:13px">S01:E04 · 15:40</span><h3 class="serif">Just Run: Entrepreneurs, Pivots and a Surprise Visit from Steve Young</h3><p style="margin:0;color:var(--muted)">Two hairstylists, one very loaded word (entrepreneur), and a Hall of Fame quarterback who walks in for a haircut.</p><a class="btn btn-gold" href="https://youtu.be/Y_swcfENDLI" target="_blank" rel="noopener" style="align-self:flex-start">PLAY</a></div></div>
+<div class="ep-row"><img src="thumb-03.jpg" alt="Episode 03 thumbnail: Jane Wiedlin" data-play="ep03"><div><span class="label meta" style="color:var(--gold2);font-size:13px">S01:E03 · 24:53 · Explicit</span><h3 class="serif">TMI, Protest Songs and Punk-Rock Bangs with Jane Wiedlin of The Go-Go’s</h3><p style="margin:0;color:var(--muted)">Jane Wiedlin pulls up a chair at the salon: her memoir TMI, the album I Protest, and the haircut she does not want.</p><a class="btn btn-gold" href="#activity" data-play="ep03" style="align-self:flex-start">PLAY</a></div></div>
+<div class="ep-row"><img src="thumb-02.jpg" alt="Episode 02 thumbnail: How we got here" data-play="ep02"><div><span class="label meta" style="color:var(--gold2);font-size:13px">S01:E02 · 8:09</span><h3 class="serif">The Transformer &amp; the Bravo-verse: How Brandon and Vicki Got Into Hair</h3><p style="margin:0;color:var(--muted)">Two origin stories: Las Vegas at ten, Utah to the Bravo-verse.</p><a class="btn btn-gold" href="#activity" data-play="ep02" style="align-self:flex-start">PLAY</a></div></div>
+<div class="ep-row"><img src="thumb-01.jpg" alt="Episode 01 thumbnail: Swim Week and UFOs" data-play="ep01"><div><span class="label meta" style="color:var(--gold2);font-size:13px">S01:E01 · 23:38</span><h3 class="serif">Welcome to Gigs and Wigs: Swim Week, UFOs and the Art of Overpacking</h3><p style="margin:0;color:var(--muted)">The premiere: Swim Week, UFOs, and packing for a European tour.</p><a class="btn btn-gold" href="#activity" data-play="ep01" style="align-self:flex-start">PLAY</a></div></div>
+</div>
+</section>
+
+<section class="panel" id="about" role="tabpanel">
+<h2 class="serif" style="margin:0;font-size:34px">About the show</h2>
+<p style="margin:0;font-size:18px;color:var(--muted)">Gigs and Wigs is the podcast from celebrity hairstylists Brandon Liberati and Vicki Casciola. They talk about the fashion, style and beauty industry the way it really is: the gigs, the red carpets, the reality TV, the travel, the friendships and the work that goes into every finished look.</p>
+<div class="hosts">
+<div class="card"><img src="host-8138.jpg" alt="Brandon Liberati"><h3 class="serif">Brandon Liberati</h3><span class="label" style="font-size:13px;color:var(--gold2)">Celebrity Hairstylist</span><p style="margin:0;color:var(--muted)">Hair and wigs for Bravo, red carpets and rock stars. Seen on Newlyweds: The First Year, Shahs of Sunset and Watch What Happens Live.</p></div>
+<div class="card"><img src="host-8135.jpg" alt="Vicki Casciola"><h3 class="serif">Vicki Casciola</h3><span class="label" style="font-size:13px;color:var(--gold2)">Extensions Specialist</span><p style="margin:0;color:var(--muted)">The self-described “Hair Gypsy”: extensions, cut and color around the world, licensed at 17 and installing extensions in Las Vegas since she was ten.</p></div>
+</div>
+<p style="margin:0;color:var(--muted)">Together they run Starship Salon in Menlo Park, California.</p>
+</section>
+
+<section class="panel" id="brand" role="tabpanel">
+<h2 class="serif" style="margin:0;font-size:34px">Brand drafts for review</h2>
+<p class="note" style="margin:0">Logo direction A (Red Carpet Editorial) is recommended and used on this page. B and C are alternatives.</p>
+<img src="logo-options.png" alt="Three logo directions" style="border-radius:10px">
+<div class="grid2"><figure style="margin:0"><img src="cover-1200.jpg" alt="Podcast cover art"><figcaption class="note">Podcast cover (3000×3000 master)</figcaption></figure><figure style="margin:0"><img src="thumbnail-template.jpg" alt="YouTube thumbnail template"><figcaption class="note">YouTube thumbnail template</figcaption></figure></div>
+<div class="grid2"><figure style="margin:0"><video controls preload="none" src="intro.mp4"></video><figcaption class="note">Intro D "Spotlight with hosts" (5 s, all episodes; ADDENDUM-9: Vicki's side is now her own Aug-15 camera)</figcaption></figure><figure style="margin:0"><video controls playsinline preload="metadata" poster="endcard-2026.png" src="endcard-2026.mp4"></video><figcaption class="note"><b>NEW red/cream end card</b> (6 s), now in all six episodes (ADDENDUM-9, for Ryo to check). <a href="endcard-2026.mp4">Open video</a> · <a href="endcard-2026.png">Still</a> · <a href="end-card.mp4">old black/gold card</a></figcaption></figure></div>
+</section>
+</main>
+
+<aside class="side">
+<div class="card glam" id="glam"><span class="label" style="font-size:13px;color:var(--gold2)">Now on AIN</span><p class="serif" style="margin:0;font-size:26px;line-height:1.2">Watch Brandon &amp; Vicki on THE GLAM MOB</p><p style="margin:0;color:var(--muted);font-size:15px">The new reality series on AIN, Absolutely Indie Network. Real people, real glamor, real stories. [Wording to confirm]</p><a class="btn btn-red" href="#" style="align-self:flex-start">WATCH THE SHOW</a></div>
+<div class="card"><h2 class="label">Listen on</h2><div><a class="l" href="#">Apple Podcasts<span aria-hidden="true">→</span></a><a class="l" href="#">Spotify<span aria-hidden="true">→</span></a><a class="l" href="#">YouTube<span aria-hidden="true">→</span></a><a class="l" href="#">RSS podcast feed<span aria-hidden="true">→</span></a></div></div>
+<div class="card"><h2 class="label">Find us on</h2><div><a class="l" href="https://www.instagram.com/brandonliberati/">Instagram · @brandonliberati<span aria-hidden="true">→</span></a><a class="l" href="https://www.instagram.com/vickicasciola/">Instagram · @vickicasciola<span aria-hidden="true">→</span></a></div></div>
+</aside>
+</div>
+
+<footer><div class="wrap"><nav aria-label="Footer"><a href="#">Home</a><a href="#">Links</a><a href="#">Credits</a></nav><span>© Gigs and Wigs · Powered by Castopod</span></div></footer>
+
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tabs button'), panels=document.querySelectorAll('.panel');
+  function show(id){
+    tabs.forEach(function(b){b.setAttribute('aria-selected', b.dataset.tab===id?'true':'false');});
+    panels.forEach(function(p){p.classList.toggle('on', p.id===id);});
+  }
+  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab);});});
+  document.querySelectorAll('[data-tab]').forEach(function(a){ if(a.tagName==='A') a.addEventListener('click',function(e){e.preventDefault();show(a.dataset.tab);document.querySelector('.tabs').scrollIntoView({behavior:'smooth'});});});
+  document.querySelectorAll('[data-play]').forEach(function(el){el.addEventListener('click',function(e){
+    e.preventDefault(); show('activity');
+    var card=document.getElementById(el.dataset.play), v=card&&card.querySelector('video');
+    if(card){card.scrollIntoView({behavior:'smooth',block:'start'}); if(v){try{v.play();}catch(err){}}}
+  });});
+})();
+</script>
+</body>
+</html>
