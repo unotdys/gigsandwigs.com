@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gigs and Wigs: stories behind the style</title>
-<meta name="description" content="Celebrity hairstylists Brandon Liberati and Vicki Casciola pull up a chair and tell the stories they usually only tell behind it. Watch on YouTube.">
+<meta name="description" content="Celebrity hairstylists Brandon Liberati and Vicki Casciola pull up a chair and tell the stories they usually only tell behind it. Listen to the podcast or watch on YouTube.">
 <link rel="canonical" href="https://gigsandwigs.com/">
+<link rel="alternate" type="application/rss+xml" title="Gigs and Wigs podcast" href="https://podcast.gigsandwigs.com/@gigsandwigs/feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gigsandwigs.com/">
 <meta property="og:title" content="Gigs and Wigs">
@@ -87,6 +88,16 @@ section{padding:96px 0}
 .ep-row .watch:hover{text-decoration:underline;text-underline-offset:5px}
 @media (max-width:860px){.ep-row{grid-template-columns:1fr;gap:20px;padding:16px}.ep-row .info{padding:0 6px 6px}}
 
+/* listen: Castopod audio players (light theme, 112px tall) */
+.listen{padding-bottom:0}
+.listen-list{display:flex;flex-direction:column;gap:16px;max-width:860px;margin-inline:auto}
+.listen-item{background:#fff;border:1px solid rgba(29,28,27,.10);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(80,10,0,.35)}
+.listen-item iframe{display:block;width:100%;height:112px;border:0;overflow:hidden}
+.follow{margin-top:28px;text-align:center;color:var(--muted);font-size:.98rem}
+.follow strong{font:600 .76rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink);margin-right:6px}
+.follow a{color:var(--red);font-weight:500;text-underline-offset:4px}
+.follow .sep{margin:0 8px;color:rgba(29,28,27,.35)}
+
 /* about */
 .about{background:var(--ink);color:var(--cream)}
 .about .label{color:#F27A6E}
@@ -128,6 +139,7 @@ footer a:hover{color:var(--cream)}
   <div class="wrap">
     <a href="#top" aria-label="Gigs and Wigs home"><img class="mark" src="assets/logo/logo-160.webp" width="160" height="133" alt=""></a>
     <nav aria-label="Main">
+      <a href="#listen">Listen</a>
       <a href="#episodes">Episodes</a>
       <a href="#about" class="hide-sm">About</a>
       <a href="https://www.youtube.com/@GigsandWigsPodcast" target="_blank" rel="noopener">YouTube</a>
@@ -151,6 +163,26 @@ footer a:hover{color:var(--cream)}
           @gigsandwigspodcast
         </a>
       </div>
+    </div>
+  </section>
+
+  <section id="listen" class="listen">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">The podcast</span>
+        <h2>Listen</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="listen-list">
+        <div class="listen-item" id="listen-episode-2"><iframe src="https://podcast.gigsandwigs.com/@gigsandwigs/episodes/the-transformer-and-the-bravo-verse-how-brandon-and-vicki-got-into-hair/embed/light" title="Listen to Gigs and Wigs Episode 2: The Transformer and the Bravo-verse" loading="lazy" scrolling="no"></iframe></div>
+        <div class="listen-item" id="listen-episode-1"><iframe src="https://podcast.gigsandwigs.com/@gigsandwigs/episodes/welcome-to-gigs-and-wigs-swim-week-ufos-and-the-art-of-overpacking/embed/light" title="Listen to Gigs and Wigs Episode 1: Swim Week, UFOs and the Art of Overpacking" loading="lazy" scrolling="no"></iframe></div>
+      </div>
+      <p class="follow"><strong>Follow the podcast</strong> <a href="https://podcast.gigsandwigs.com/@gigsandwigs/feed.xml" target="_blank" rel="noopener">RSS feed</a><span class="sep" aria-hidden="true">·</span><a href="https://www.youtube.com/@GigsandWigsPodcast?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a>
+        <!-- Not live yet, add when the shows are approved:
+        <span class="sep" aria-hidden="true">·</span><a href="SPOTIFY_URL">Spotify</a>
+        <span class="sep" aria-hidden="true">·</span><a href="APPLE_URL">Apple Podcasts</a>
+        <span class="sep" aria-hidden="true">·</span><a href="AMAZON_URL">Amazon Music</a> -->
+      </p>
     </div>
   </section>
 
